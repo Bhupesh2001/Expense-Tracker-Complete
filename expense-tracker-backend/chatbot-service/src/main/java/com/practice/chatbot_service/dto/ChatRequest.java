@@ -1,6 +1,5 @@
 package com.practice.chatbot_service.dto;
 
-import com.google.api.client.util.Value;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -17,7 +16,6 @@ public class ChatRequest {
     @NotBlank(message = "Prompt must not be empty")
     private String prompt;
 
-    @Value("${gemini.system-instruction:}")
     private String systemInstruction;
 
     @Min(value = 0, message = "Temperature must be >= 0.0")

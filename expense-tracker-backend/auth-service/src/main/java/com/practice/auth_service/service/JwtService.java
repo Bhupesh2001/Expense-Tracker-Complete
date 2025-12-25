@@ -90,11 +90,11 @@ public class JwtService {
 
     private Claims extractAllClaims(String token) {
         return Jwts
-                .parser()
-                .verifyWith(getSignInKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
+                .parser()                          // Create a JWT parser
+                .verifyWith(getSignInKey())        // Set the secret key for verification
+                .build()                           // Build the parser
+                .parseSignedClaims(token)          // Parse and verify the JWT token
+                .getPayload();                     // Extract the Claims (payload)
     }
 
     private SecretKey getSignInKey() {

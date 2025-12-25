@@ -39,7 +39,7 @@ public class AuthService {
             throw new RuntimeException("Email already exists");
         }
 
-        // ========== IMPORTANT: Save ONLY authentication data locally ==========
+        // ========== IMPORTANT: Save ONLY authentication data ==========
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())

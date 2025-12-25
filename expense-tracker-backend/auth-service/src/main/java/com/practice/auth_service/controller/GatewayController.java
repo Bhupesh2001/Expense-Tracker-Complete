@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -32,10 +33,12 @@ public class GatewayController {
      * Called by API Gateway to validate JWT and return user details.
      */
     @GetMapping("/validate")
+    @PreAuthorize("isAuthenticated()") // 1. use this
     public ResponseEntity<?> validateForGateway() {
         log.info("=== Gateway validation endpoint called ===");
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//      1. OR USE This
         if (authentication == null || authentication instanceof AnonymousAuthenticationToken) {
             return unauthorized("Anonymous authentication", "No valid JWT token provided");
         }

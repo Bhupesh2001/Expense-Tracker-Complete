@@ -11,11 +11,8 @@ import org.springframework.context.annotation.Configuration;
 public class GeminiClientConfig {
 
     @Bean
-    Client geminiClient(@Value("${gemini.apiKey:}") String key) {
-        // If you pass the key here, it uses Gemini Dev API; otherwise it will read GOOGLE_API_KEY.
+    Client geminiClient(@Value("${gemini.apiKey}") String key) {
         log.info("Creating Gemini Client, apiKey provided: {}", key);
-        return (key != null && !key.isBlank())
-                ? Client.builder().apiKey(key).build()
-                : new Client(); // reads GOOGLE_API_KEY automatically
+        return Client.builder().apiKey(key).build();
     }
 }
