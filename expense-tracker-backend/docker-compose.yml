@@ -73,6 +73,7 @@ services:
     depends_on:
       - kafka
     environment:
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
       SPRING_PROFILES_ACTIVE: docker
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       KAFKA_HOST: ${KAFKA_HOST}
