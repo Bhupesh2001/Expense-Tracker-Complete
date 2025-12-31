@@ -1,6 +1,7 @@
 services:
   # ---------- INFRA ----------
   kafka:
+    container_name: kafka
     image: apache/kafka:3.7.0
     ports:
       - "9092:9092"
@@ -10,8 +11,7 @@ services:
       KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT, PLAINTEXT:PLAINTEXT"
       KAFKA_LISTENERS: "PLAINTEXT://0.0.0.0:9092,CONTROLLER://:9093"
-      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092"      # use this when services run inside docker network
-#      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://localhost:9092" # use this when services run locally
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092"
       KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
 
@@ -35,8 +35,8 @@ services:
 
   # ---------- MICROSERVICES ----------
   auth-service:
-    build: ./auth-service
-    container_name: auth-service2
+    build: ./expense-tracker-backend/auth-service
+    container_name: auth-service
     ports:
       - "8081:8080"
     depends_on:
@@ -51,8 +51,8 @@ services:
       KAFKA_PORT: ${KAFKA_PORT}
 
   user-service:
-    build: ./user_service
-    container_name: user-service2
+    build: ./expense-tracker-backend/user_service
+    container_name: user-service
     ports:
       - "8082:8080"
     depends_on:
@@ -66,8 +66,8 @@ services:
       KAFKA_PORT: ${KAFKA_PORT}
 
   chatbot-service:
-    build: ./chatbot-service
-    container_name: chatbot-service2
+    build: ./expense-tracker-backend/chatbot-service
+    container_name: chatbot-service
     ports:
       - "8083:8080"
     depends_on:
@@ -80,8 +80,8 @@ services:
       KAFKA_PORT: ${KAFKA_PORT}
 
   expense-service:
-    build: ./expense-service
-    container_name: expense-service2
+    build: ./expense-tracker-backend/expense-service
+    container_name: expense-service
     ports:
       - "8084:8080"
     depends_on:
@@ -96,8 +96,8 @@ services:
       KAFKA_PORT: ${KAFKA_PORT}
 
   gateway-service:
-    build: ./gateway-service
-    container_name: gateway-service2
+    build: ./expense-tracker-backend/gateway-service
+    container_name: gateway-service
     ports:
       - "8080:8080"
     depends_on:
@@ -112,6 +112,15 @@ services:
       USER_SERVICE_HOST: user-service
       CHATBOT_SERVICE_HOST: chatbot-service
       EXPENSE_SERVICE_HOST: expense-service
+
+  # ---------- FRONTEND ----------
+  frontend:
+    build: ./expense-tracker-frontend
+    container_name: expense-tracker-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - gateway-service
 
 volumes:
   mysql-db:
